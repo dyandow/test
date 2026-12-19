@@ -416,6 +416,9 @@ def main():
     loop_minutes = float(os.environ.get("LOOP_MINUTES") or 0)
     interval = float(os.environ.get("INTERVAL_SECONDS") or 60)
 
+    if not any_live_watch():
+        print("No upcoming games to watch.")  # not a failure: nothing to do until a new game is added
+        return 0
     checker = Checker(config, topic, dry_run, test_mode, None if test_mode else load_state(state_file))
     deadline = time.monotonic() + loop_minutes * 60
     ever_ok = False

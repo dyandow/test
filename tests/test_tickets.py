@@ -162,3 +162,11 @@ class PolitenessTests(unittest.TestCase):
             checker.polite("gametime", lambda: True)               # recovered
         self.assertNotIn("gametime", checker.backoff)
         self.assertEqual(checker.next_try["gametime"], 5000.0 + check.SPACING["gametime"])
+
+
+class IdleTests(unittest.TestCase):
+    def test_no_live_watches_is_not_a_failure(self):
+        with mock.patch.object(check, "any_live_watch", return_value=False), \
+             mock.patch.object(check, "Checker") as checker:
+            self.assertEqual(check.main(), 0)
+        checker.assert_not_called()
