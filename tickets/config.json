@@ -12,7 +12,7 @@
       "quantities": [
         3
       ],
-      "max_price_per_seat": 150,
+      "max_price_per_seat": 200,
       "line_alert": {
         "book": "DraftKings",
         "sport": "basketball/mens-college-basketball",
